@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --terracotta: #B54A2A;
+  --burgundy: #3D1523;
+  --cream: #F2E8D0;
+  --olive: #6B6B47;
+  --gold: #C8A96E;
+  --charcoal: #1A0D08;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-terracotta: #B54A2A;
+  --color-burgundy: #3D1523;
+  --color-cream: #F2E8D0;
+  --color-olive: #6B6B47;
+  --color-gold: #C8A96E;
+  --color-charcoal: #1A0D08;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Keyframes ─── */
+
+@keyframes gradientBreath {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+@keyframes scrollLinePulse {
+  0%, 100% { opacity: 0.9; }
+  50%       { opacity: 0.15; }
+}
+
+/* ─── Base ─── */
+
+body {
+  background-color: #1a0d08;
+  color: #f2e8d0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom cursor on hover-capable devices */
+@media (hover: hover) {
+  body,
+  a,
+  button {
+    cursor: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-display {
+  font-family: var(--font-cormorant, "Cormorant Garamond", Georgia, serif);
+}
+
+.font-body {
+  font-family: var(--font-jost, "Jost", "Helvetica Neue", sans-serif);
+}
+
+/* Cursor follower — hidden on touch devices */
+.cursor-follower {
+  display: none;
+}
+@media (hover: hover) {
+  .cursor-follower {
+    display: block;
+  }
+}
+
+/* Scroll line pulse — starts after grow completes */
+.scroll-line-pulse {
+  animation: scrollLinePulse 2.4s ease-in-out 2.9s infinite;
+}
+
+/* Native date input */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7) sepia(0.3) saturate(2) hue-rotate(10deg);
+  opacity: 0.5;
+  cursor: pointer;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.9;
 }
